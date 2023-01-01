@@ -1,0 +1,66 @@
+[package]
+name = "metassr"
+version.workspace = true
+edition = "2021"
+description = "Another SSR framework but built with MetaCall!"
+license-file = "LICENSE"
+default-run = "metassr"
+
+[package.metadata]
+authors = ["Mohamed Emad (hulxxv@gmail.com)"]
+
+[dependencies]
+anyhow = "1.0.82"
+chrono = "0.4.38"
+clap = { version = "4.5.4", features = ["derive"] }
+metacall = "0.5.10"
+nu-ansi-term = "0.50.0"
+walkdir = "2.5.0"
+serde_json = "1.0.120"
+lazy_static = "1.5.0"
+inquire = "0.9.1"
+
+axum = "0.7.5"
+tokio = { version = "1.36.0", features = ["full"] }
+tower-http = { version = "0.5.2", features = ["trace", "fs"] }
+tracing = "0.1.40"
+tracing-subscriber = { version = "0.3.18", features = ["fmt", "env-filter"] }
+
+logger = { path = "crates/logger" }
+metassr-server = { path = "crates/metassr-server" }
+metassr-build = { path = "crates/metassr-build" }
+metassr-utils = { path = "crates/metassr-utils" }
+metassr-html = { path = "crates/metassr-html" }
+serde = "1.0.207"
+tower-layer = "0.3.3"
+tower-service = "0.3.3"
+metassr-create = { path = "crates/metassr-create" }
+metassr-bundler = { path = "crates/metassr-bundler" }
+metassr-fs-analyzer = { path = "crates/metassr-fs-analyzer" }
+metassr-watcher = { path = "crates/metassr-watcher" }
+dunce = "1.0.5"
+
+[build-dependencies]
+metacall-sys = "0.1.5"
+
+[workspace]
+members = [
+  "crates/logger",
+  "crates/metassr-build",
+  "crates/metassr-server",
+  "crates/metassr-utils",
+  "crates/metassr-html",
+  "metassr-cli",
+  "crates/metassr-create",
+  "crates/metassr-bundler",
+  "crates/metassr-fs-analyzer",
+  "crates/metassr-watcher",
+  "crates/metassr-api-handler",
+]
+
+[workspace.package]
+version = "1.0.0-alpha"
+
+[[bin]]
+name = "metassr"
+path = "metassr-cli/src/main.rs"
